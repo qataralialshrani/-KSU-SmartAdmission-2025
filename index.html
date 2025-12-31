@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة القبول الذكية - جامعة الملك سعود 2025</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- SortableJS for drag and drop -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.14.0/Sortable.min.js"></script>
+    <style>
+        :root {
+            --royal-blue: #0054A6;
+            --navy-blue: #002D56;
+            --light-gray: #f8f9fa;
+            --pure-white: #ffffff;
+            --vision-green: #1D8348;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--navy-blue);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--royal-blue), var(--navy-blue));
+            color: white;
+            padding: 1.5rem 0;
+            border-bottom: 5px solid #ffc107;
+            position: relative;
+        }
+        
+        .vision-2030 {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            background: var(--vision-green);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .step {
+            display: none;
+        }
+        
+        .step.active {
+            display: block;
+        }
+        
+        .form-control, .form-select {
+            background-color: var(--light-gray);
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--royal-blue);
+            box-shadow: 0 0 0 0.25rem rgba(0, 84, 166, 0.25);
+        }
+        
+        .form-control:invalid {
+            border-color: #dc3545;
+        }
+        
+        .btn-primary {
+            background-color: var(--royal-blue);
+            border-color: var(--royal-blue);
+            padding: 12px 30px;
+            font-weight: bold;
+            border-radius: 10px;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--navy-blue);
+            border-color: var(--navy-blue);
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+            border-color: #6c757d;
+            padding: 12px 30px;
+            font-weight: bold;
+            border-radius: 10px;
+        }
+        
+        .stepper {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #666;
+        }
+        
+        .step-circle.active {
+            background-color: var(--royal-blue);
+            color: white;
+        }
+        
+        .step-line {
+            flex-grow: 1;
+            height: 5px;
+            background-color: #ddd;
+            margin-top: 23px;
+        }
+        
+        .step-line.active {
+            background-color: var(--royal-blue);
+        }
+        
+        .specialty-card {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .specialty-card:hover {
+            border-color: var(--royal-blue);
+            transform: translateY(-2px);
+        }
+        
+        .specialty-card.selected {
+            border-color: var(--royal-blue);
+            background-color: rgba(0, 84, 166, 0.05);
+        }
+        
+        .specialty-card .add-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--royal-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .preferences-list {
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 200px;
+            margin-top: 20px;
+        }
+        
+        .preference-item {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            cursor: move;
+        }
+        
+        .preference-item .handle {
+            margin-left: 10px;
+            color: #666;
+            cursor: move;
+        }
+        
+        .preference-item .rank {
+            background: var(--royal-blue);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+        
+        .summary-table {
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .loading.active {
+            display: block;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .success-icon {
+            color: #28a745;
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .file-upload {
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--royal-blue);
+            background: rgba(0, 84, 166, 0.05);
+        }
+        
+        .file-name {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .invalid-feedback {
+            display: none;
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .stepper {
+                flex-direction: column;
+                align-items: center;
+            }
+            .step-line {
+                display: none;
+            }
+            .step-circle {
+                margin-bottom: 10px;
+            }
+            .vision-2030 {
+                position: static;
+                transform: none;
+                justify-content: center;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header text-center">
+            <div class="container position-relative">
+                <img src="https://www.ksu.edu.sa/sites/all/themes/ksu/logo.png" alt="شعار جامعة الملك سعود" style="height: 80px; margin-bottom: 10px;">
+                <h1 class="display-6 fw-bold">بوابة القبول الذكية 2025</h1>
+                <p class="lead mb-0">نظام محاكاة ذكي للقبول - جامعة الملك سعود</p>
+                <div class="vision-2030">
+                    <i class="bi bi-flag me-2"></i>
+                    <span>رؤية المملكة 2030</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stepper Navigation -->
+        <div class="container mt-5">
+            <div class="stepper">
+                <div class="step-circle" :class="{active: currentStep >= 1}">1</div>
+                <div class="step-line" :class="{active: currentStep >= 2}"></div>
+                <div class="step-circle" :class="{active: currentStep >= 2}">2</div>
+                <div class="step-line" :class="{active: currentStep >= 3}"></div>
+                <div class="step-circle" :class="{active: currentStep >= 3}">3</div>
+                <div class="step-line" :class="{active: currentStep >= 4}"></div>
+                <div class="step-circle" :class="{active: currentStep >= 4}">4</div>
+                <div class="step-line" :class="{active: currentStep >= 5}"></div>
+                <div class="step-circle" :class="{active: currentStep >= 5}">5</div>
+                <div class="step-line" :class="{active: currentStep >= 6}"></div>
+                <div class="step-circle" :class="{active: currentStep >= 6}">6</div>
+            </div>
+            <div class="stepper-labels d-flex justify-content-between mb-5">
+                <span>البيانات الأساسية</span>
+                <span>المستندات</span>
+                <span>التقييم الآلي</span>
+                <span>ترتيب الرغبات</span>
+                <span>الملخص المالي</span>
+                <span>الإقرار والتأكيد</span>
+            </div>
+        </div>
+
+        <!-- Main Form -->
+        <div class="container">
+            <!-- Step 1: Basic Data -->
+            <div class="step" :class="{active: currentStep === 1}">
+                <h3 class="mb-4"><i class="bi bi-person-badge me-2"></i>البيانات الأساسية</h3>
+                <form @submit.prevent="nextStep">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" placeholder="الاسم الرباعي" 
+                                   v-model="form.fullName" required pattern="[\u0600-\u06FF\s]{10,}">
+                            <div class="invalid-feedback">الرجاء إدخال الاسم الرباعي الكامل</div>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" placeholder="رقم الهوية / الإقامة" 
+                                   v-model="form.idNumber" required pattern="^[12]\d{9}$" @input="validateID">
+                            <div class="invalid-feedback">رقم الهوية يجب أن يبدأ بـ 1 أو 2 ويتكون من 10 أرقام</div>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="email" class="form-control" placeholder="البريد الإلكتروني" 
+                                   v-model="form.email" required>
+                            <div class="invalid-feedback">الرجاء إدخال بريد إلكتروني صحيح</div>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="tel" class="form-control" placeholder="رقم الجوال" 
+                                   v-model="form.phone" required pattern="^05\d{8}$">
+                            <div class="invalid-feedback">الرجاء إدخال رقم جوال صحيح (05xxxxxxxx)</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">الجنس</label>
+                            <div class="d-flex">
+                                <div class="form-check me-3">
+                                    <input class="form-check-input" type="radio" v-model="form.gender" value="male" id="male" required>
+                                    <label class="form-check-label" for="male">ذكر</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" v-model="form.gender" value="female" id="female">
+                                    <label class="form-check-label" for="female">أنثى</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">نوع الدراسة</label>
+                            <select class="form-select" v-model="form.studyType" @change="onStudyTypeChange" required>
+                                <option value="" disabled selected>اختر نوع الدراسة</option>
+                                <option value="newStudent">طالب مستجد (بكالوريوس)</option>
+                                <option value="bridging">تجسير (إكمال البكالوريوس)</option>
+                                <option value="diploma">دبلوم تطبيقي</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="number" min="0" max="100" step="0.01" class="form-control" 
+                                   placeholder="درجة القدرات" v-model="form.aptitude" required>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="number" min="0" max="100" step="0.01" class="form-control" 
+                                   placeholder="درجة التحصيلي" v-model="form.achievement" required>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="number" min="0" max="100" step="0.01" class="form-control" 
+                                   placeholder="معدل الثانوية" v-model="form.highSchoolGPA" required>
+                        </div>
+                        <div class="col-md-4" v-if="form.studyType === 'bridging'">
+                            <input type="number" min="0" max="5" step="0.01" class="form-control" 
+                                   placeholder="المعدل التراكمي لخريجي الدبلوم" v-model="form.diplomaGPA" required>
+                        </div>
+                        <div class="col-md-4" v-if="form.studyType === 'bridging'">
+                            <input type="text" class="form-control" 
+                                   placeholder="تخصص الدبلوم" v-model="form.diplomaSpecialty" required>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary">التالي</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 2: Documents -->
+            <div class="step" :class="{active: currentStep === 2}">
+                <h3 class="mb-4"><i class="bi bi-files me-2"></i>رفع المستندات المطلوبة</h3>
+                <p class="text-muted mb-4">الرجاء رفع المستندات المطلوبة بصيغة PDF (الحجم الأقصى 2MB لكل ملف)</p>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-bold">صورة الهوية / الإقامة</label>
+                        <div class="file-upload" @click="triggerFileUpload('idDocument')">
+                            <i class="bi bi-cloud-upload" style="font-size: 3rem; color: var(--royal-blue);"></i>
+                            <p class="mt-3">انقر لرفع ملف PDF</p>
+                            <input type="file" ref="idDocument" @change="handleFileUpload('idDocument', $event)" 
+                                   accept=".pdf" hidden>
+                            <div class="file-name" v-if="documents.idDocument">
+                                <i class="bi bi-file-pdf text-danger"></i> {{ documents.idDocument.name }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-bold">شهادة الثانوية العامة</label>
+                        <div class="file-upload" @click="triggerFileUpload('certificate')">
+                            <i class="bi bi-cloud-upload" style="font-size: 3rem; color: var(--royal-blue);"></i>
+                            <p class="mt-3">انقر لرفع ملف PDF</p>
+                            <input type="file" ref="certificate" @change="handleFileUpload('certificate', $event)" 
+                                   accept=".pdf" hidden>
+                            <div class="file-name" v-if="documents.certificate">
+                                <i class="bi bi-file-pdf text-danger"></i> {{ documents.certificate.name }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-4" v-if="form.studyType === 'bridging'">
+                        <label class="form-label fw-bold">شهادة الدبلوم</label>
+                        <div class="file-upload" @click="triggerFileUpload('diplomaCertificate')">
+                            <i class="bi bi-cloud-upload" style="font-size: 3rem; color: var(--royal-blue);"></i>
+                            <p class="mt-3">انقر لرفع ملف PDF</p>
+                            <input type="file" ref="diplomaCertificate" 
+                                   @change="handleFileUpload('diplomaCertificate', $event)" 
+                                   accept=".pdf" hidden>
+                            <div class="file-name" v-if="documents.diplomaCertificate">
+                                <i class="bi bi-file-pdf text-danger"></i> {{ documents.diplomaCertificate.name }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle me-2"></i>
+                    <strong>ملاحظة:</strong> سيتم التحقق من صحة المستندات خلال 3 أيام عمل
+                </div>
+                
+                <div class="mt-4">
+                    <button class="btn btn-secondary" @click="prevStep">السابق</button>
+                    <button class="btn btn-primary" @click="nextStep" 
+                            :disabled="!documents.idDocument || !documents.certificate">التالي</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Automatic Evaluation -->
+            <div class="step" :class="{active: currentStep === 3}">
+                <h3 class="mb-4"><i class="bi bi-calculator me-2"></i>التقييم الآلي والكليات المتاحة</h3>
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">النسبة الموزونة المحسوبة</h5>
+                        <div class="row text-center">
+                            <div class="col-md-4">
+                                <div class="display-6 fw-bold text-primary">{{ calculatedPercentage.toFixed(2) }}%</div>
+                                <p class="text-muted">النسبة الإجمالية</p>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="h4">{{ getWeightFormula() }}</div>
+                                <p class="text-muted">معادلة الترجيح</p>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="h4">{{ getSpecialtyCategory() }}</div>
+                                <p class="text-muted">نوع المسار</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h5 class="mb-3">الكليات المتاحة بناءً على نسبك:</h5>
+                <div class="row">
+                    <div class="col-md-4" v-for="(specialty, index) in filteredSpecialties" :key="index">
+                        <div class="specialty-card" @click="addToPreferences(specialty)">
+                            <div class="add-btn">
+                                <i class="bi bi-plus-lg"></i>
+                            </div>
+                            <h5>{{ specialty.name }}</h5>
+                            <p class="text-muted">{{ specialty.college }}</p>
+                            <div class="d-flex justify-content-between">
+                                <span class="badge" :class="getCategoryBadgeClass(specialty.category)">
+                                    {{ getCategoryName(specialty.category) }}
+                                </span>
+                                <span>النسبة: {{ specialty.requiredPercentage }}%</span>
+                            </div>
+                            <div v-if="specialty.genderSpecific" class="mt-2">
+                                <small class="text-warning">
+                                    <i class="bi bi-gender-ambiguous"></i> 
+                                    {{ specialty.genderSpecific === 'male' ? 'للطلاب فقط' : 'للطالبات فقط' }}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <button class="btn btn-secondary" @click="prevStep">السابق</button>
+                    <button class="btn btn-primary" @click="nextStep" :disabled="preferences.length === 0">التالي</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Preferences Ordering -->
+            <div class="step" :class="{active: currentStep === 4}">
+                <h3 class="mb-4"><i class="bi bi-sort-numeric-down me-2"></i>ترتيب الرغبات (الأولوية)</h3>
+                <p class="text-muted">قم بسحب وإسقاط العناصر لترتيب رغباتك حسب الأولوية (من الأعلى للأهم)</p>
+                
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    <strong>تنبيه:</strong> سيتم تنسيقك بناءً على أولوياتك والمقاعد المتاحة في كل تخصص
+                </div>
+                
+                <div class="preferences-list" ref="preferencesList">
+                    <div v-for="(item, index) in preferences" :key="item.id" 
+                         class="preference-item">
+                        <div class="handle">
+                            <i class="bi bi-grip-vertical"></i>
+                        </div>
+                        <div class="rank">{{ index + 1 }}</div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1">{{ item.name }}</h6>
+                            <small class="text-muted">{{ item.college }} | النسبة المطلوبة: {{ item.requiredPercentage }}%</small>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger" @click="removeFromPreferences(item.id)">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                    <div v-if="preferences.length === 0" class="text-center text-muted p-5">
+                        <i class="bi bi-inbox" style="font-size: 3rem;"></i>
+                        <p class="mt-3">لم تقم بإضافة أي رغبات بعد</p>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-8">
+                        <label class="form-label">نمط الحضور</label>
+                        <select class="form-select" v-model="form.attendanceMode" @change="calculateFees" required>
+                            <option value="" disabled selected>اختر نمط الحضور</option>
+                            <option value="inPerson">حضوري</option>
+                            <option value="remote">عن بُعد (خصم 25%)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">عدد الساعات المعتمدة</label>
+                        <input type="number" class="form-control" v-model="form.creditHours" 
+                               @input="calculateFees" min="12" max="18" required>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <button class="btn btn-secondary" @click="prevStep">السابق</button>
+                    <button class="btn btn-primary" @click="nextStep" :disabled="preferences.length < 3">التالي</button>
+                </div>
+            </div>
+
+            <!-- Step 5: Financial Summary -->
+            <div class="step" :class="{active: currentStep === 5}">
+                <h3 class="mb-4"><i class="bi bi-cash-stack me-2"></i>الملخص المالي</h3>
+                
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="summary-table">
+                            <table class="table table-bordered">
+                                <tbody>
+                                    <tr>
+                                        <td>نوع الدراسة</td>
+                                        <td>{{ getStudyTypeName() }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>نمط الحضور</td>
+                                        <td>{{ form.attendanceMode === 'inPerson' ? 'حضوري' : 'عن بُعد' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>سعر الساعة المعتمدة</td>
+                                        <td>{{ fees.perCreditHour.toLocaleString() }} ريال</td>
+                                    </tr>
+                                    <tr>
+                                        <td>عدد الساعات</td>
+                                        <td>{{ form.creditHours }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>رسوم التسجيل</td>
+                                        <td>{{ fees.registration.toLocaleString() }} ريال</td>
+                                    </tr>
+                                    <tr v-if="fees.discount > 0">
+                                        <td class="text-success">الخصم (نظام عن بُعد)</td>
+                                        <td class="text-success">-{{ fees.discount.toLocaleString() }} ريال</td>
+                                    </tr>
+                                    <tr>
+                                        <td>المبلغ قبل الضريبة</td>
+                                        <td>{{ fees.subtotal.toLocaleString() }} ريال</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ضريبة القيمة المضافة (15%)</td>
+                                        <td>{{ fees.vat.toLocaleString() }} ريال</td>
+                                    </tr>
+                                    <tr class="table-primary fw-bold">
+                                        <td>الإجمالي النهائي</td>
+                                        <td>{{ fees.total.toLocaleString() }} ريال</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div v-if="fees.perCreditHour === 0" class="alert alert-success mt-3">
+                            <i class="bi bi-award me-2"></i>
+                            <strong>تعليم مدعوم:</strong> البكالوريوس للسعوديين مجاني بالكامل
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">ملخص الرغبات</h5>
+                            </div>
+                            <div class="card-body">
+                                <ol class="mb-0">
+                                    <li v-for="(item, index) in preferences.slice(0, 5)" :key="item.id">
+                                        {{ item.name }}
+                                    </li>
+                                    <li v-if="preferences.length > 5" class="text-muted">
+                                        و {{ preferences.length - 5 }} رغبات أخرى...
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <button class="btn btn-secondary" @click="prevStep">السابق</button>
+                    <button class="btn btn-primary" @click="nextStep">التالي</button>
+                </div>
+            </div>
+
+            <!-- Step 6: Confirmation -->
+            <div class="step" :class="{active: currentStep === 6}">
+                <h3 class="mb-4"><i class="bi bi-check-circle me-2"></i>الإقرار والتأكيد</h3>
+                
+                <div class="card mb-4">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">بيانات الطلب النهائية</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>الاسم:</strong> {{ form.fullName }}</p>
+                                <p><strong>رقم الهوية:</strong> {{ form.idNumber }}</p>
+                                <p><strong>الجنس:</strong> {{ form.gender === 'male' ? 'ذكر' : 'أنثى' }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>البريد الإلكتروني:</strong> {{ form.email }}</p>
+                                <p><strong>رقم الجوال:</strong> {{ form.phone }}</p>
+                                <p><strong>نوع الدراسة:</strong> {{ getStudyTypeName() }}</p>
+                            </div>
+                        </div>
+                        <p><strong>الرغبة الأولى:</strong> {{ preferences[0]?.name || 'لم يتم تحديد' }}</p>
+                    </div>
+                </div>
+                
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" v-model="form.agreement1" id="agreement1">
+                    <label class="form-check-label" for="agreement1">
+                        أقر بصحة جميع البيانات والمعلومات والمستندات المقدمة، وأتحمل المسؤولية الكاملة في حال وجود أي خطأ.
+                    </label>
+                </div>
+                
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" v-model="form.agreement2" id="agreement2">
+                    <label class="form-check-label" for="agreement2">
+                        أوافق على سداد الرسوم الدراسية المقررة في حال قبولي وفقاً للجدول الزمني المعلن.
+                    </label>
+                </div>
+                
+                <div class="form-check mb-4">
+                    <input class="form-check-input" type="checkbox" v-model="form.agreement3" id="agreement3">
+                    <label class="form-check-label" for="agreement3">
+                        أوافق على الشروط والأحكام واللوائح الأكاديمية لجامعة الملك سعود.
+                    </label>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <i class="bi bi-shield-exclamation me-2"></i>
+                    <strong>تنبيه:</strong> بعد تقديم الطلب لا يمكنك تعديل البيانات إلا عن طريق زيارة إدارة القبول
+                </div>
+                
+                <div class="mt-4">
+                    <button class="btn btn-secondary" @click="prevStep">السابق</button>
+                    <button class="btn btn-primary" @click="submitApplication" 
+                            :disabled="!form.agreement1 || !form.agreement2 || !form.agreement3">
+                        تأكيد وإرسال الطلب
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading Animation -->
+            <div class="loading" :class="{active: isLoading}">
+                <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="visually-hidden">جاري المعالجة...</span>
+                </div>
+                <p class="mt-3">جاري معالجة طلبك، الرجاء الانتظار...</p>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div class="modal-overlay" :class="{active: showSuccessModal}">
+            <div class="modal-content">
+                <div class="success-icon">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+                <h3>شكرًا لك يا {{ form.fullName }}</h3>
+                <p>تم تقديم طلبك بنجاح.</p>
+                <div class="alert alert-success my-3">
+                    <strong>رقم الطلب المرجعي:</strong><br>
+                    <span class="display-6">{{ referenceNumber }}</span>
+                </div>
+                <p><strong>الحالة:</strong> <span class="badge bg-warning text-dark">قيد المراجعة الإدارية</span></p>
+                <div class="border rounded p-3 bg-light mt-3">
+                    <p class="text-muted mb-1">
+                        <small>
+                            <i class="bi bi-info-circle me-1"></i>
+                            <strong>ملاحظة:</strong> سيقوم موظف الشؤون الإدارية والمالية بالتواصل معكم عبر البريد الإلكتروني 
+                            (<strong>{{ form.email }}</strong>) لاستكمال إجراءات سداد الرسوم المقررة 
+                            (<strong>{{ fees.total.toLocaleString() }} ريال</strong>) وتأكيد القبول النهائي.
+                        </small>
+                    </p>
+                </div>
+                <button class="btn btn-primary mt-4" @click="resetForm">
+                    <i class="bi bi-house-door me-2"></i>العودة للصفحة الرئيسية
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vue.js 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        const { createApp, ref, computed, watch, nextTick, onMounted } = Vue;
+
+        createApp({
+            setup() {
+                // Current step in the stepper
+                const currentStep = ref(1);
+                
+                // Loading state
+                const isLoading = ref(false);
+                
+                // Success modal state
+                const showSuccessModal = ref(false);
+                
+                // Reference number
+                const referenceNumber = ref('');
+                
+                // References to file inputs
+                const idDocument = ref(null);
+                const certificate = ref(null);
+                const diplomaCertificate = ref(null);
+                
+                // Preferences list ref for Sortable
+                const preferencesList = ref(null);
+
+                // Main form data
+                const form = ref({
+                    fullName: '',
+                    idNumber: '',
+                    email: '',
+                    phone: '',
+                    gender: '',
+                    aptitude: '',
+                    achievement: '',
+                    highSchoolGPA: '',
+                    diplomaGPA: '',
+                    diplomaSpecialty: '',
+                    studyType: '',
+                    attendanceMode: '',
+                    creditHours: 15,
+                    agreement1: false,
+                    agreement2: false,
+                    agreement3: false
+                });
+
+                // Documents state
+                const documents = ref({
+                    idDocument: null,
+                    certificate: null,
+                    diplomaCertificate: null
+                });
+
+                // Preferences (wishlist) array
+                const preferences = ref([]);
+                
+                // Track preferences IDs to avoid duplicates
+                const preferenceIds = ref(new Set());
+
+                // Fees structure
+                const fees = ref({
+                    perCreditHour: 0,
+                    registration: 1000,
+                    discount: 0,
+                    subtotal: 0,
+                    vat: 0,
+                    total: 0
+                });
+
+                // Available specialties with actual KSU data for 2025
+                const specialties = ref([
+                    // Health Colleges (مسار صحي)
+                    { 
+                        id: 1, 
+                        name: 'الطب البشري', 
+                        college: 'كلية الطب', 
+                        category: 'health', 
+                        requiredPercentage: 95,
+                        weightFormula: { aptitude: 0.25, achievement: 0.25, highSchool: 0.50 },
+                        genderSpecific: null
+                    },
+                    { 
+                        id: 2, 
+                        name: 'طب الأسنان', 
+                        college: 'كلية طب الأسنان', 
+                        category: 'health', 
+                        requiredPercentage: 90,
+                        weightFormula: { aptitude: 0.25, achievement: 0.25, highSchool: 0.50 },
+                        genderSpecific: null
+                    },
+                    { 
+                        id: 3, 
+                        name: 'الصيدلة', 
+                        college: 'كلية الصيدلة', 
+                        category: 'health', 
+                        requiredPercentage: 85,
+                        weightFormula: { aptitude: 0.25, achievement: 0.25, highSchool: 0.50 },
+                        genderSpecific: null
+                    },
+                    { 
+                        id: 4, 
+                        name: 'العلوم الطبية التطبيقية', 
+                        college: 'كلية العلوم الطبية', 
+                        category: 'health', 
+                        requiredPercentage: 80,
+                        weightFormula: { aptitude: 0.25, achievement: 0.25, highSchool: 0.50 },
+                        genderSpecific: null
+                    },
+                    // Engineering Colleges (مسار علمي/هندسي)
+                    { 
+                        id: 5, 
+                        name: 'هندسة الحاسب', 
+                        college: 'كلية علوم الحاسب', 
+                        category: 'engineering', 
+                        requiredPercentage: 80,
+                        weightFormula: { aptitude: 0.30, achievement: 0.30, highSchool: 0.40 },
+                        genderSpecific: null
+                    },
+                    { 
+                        id: 6, 
+                        name: 'الهندسة الكهربائية', 
+                        college: 'كلية الهندسة', 
+                        category: 'engineering', 
+                        requiredPercentage: 78,
+                        weightFormula: { aptitude: 0.30, achievement: 0.30, highSchool: 0.40 },
+                        genderSpecific: null
+                    },
+                    { 
+                        id: 7, 
+                        name: 'الهندسة الميكانيكية', 
+                        college: 'كلية الهندسة', 
+                        category: 'engineering', 
+                        requiredPercentage: 78,
+                        weightFormula: { aptitude: 0.30, achievement: 0.30, highSchool: 0.40 },
+                        genderSpecific: 'male'
+                    },
+                    { 
+                        id: 8, 
+                        name: 'هندسة البترول', 
+                        college: 'كلية الهندسة', 
+                        category: 'engineering', 
+                        requiredPercentage: 82,
+                        weightFormula: { aptitude: 0.30, achievement: 0.30, highSchool: 0.40 },
+                        genderSpecific: null
+                    },
+                    // Humanities Colleges (مسار إنساني)
+                    { 
+                        id: 9, 
+                        name: 'إدارة الأعمال', 
+                        college: 'كلية إدارة الأعمال', 
+                        category: 'humanities', 
+                        requiredPercentage: 70,
+                        weightFormula: { aptitude: 0.40, achievement: 0.20, highSchool: 0.40 },
+                        genderSpecific: null
+                    },
+                    { 
+                        id: 10, 
+                        name: 'اللغة العربية', 
+                        college: 'كلية الآداب', 
+                        category: 'humanities', 
+                        requiredPercentage: 65,
+                        weightFormula: { aptitude: 0.40, achievement: 0.20, highSchool: 0.40 },
+                        genderSpecific: null
+                    },
+                    { 
+                        id: 11, 
+                        name: 'التربية الخاصة', 
+                        college: 'كلية التربية', 
+                        category: 'humanities', 
+                        requiredPercentage: 65,
+                        weightFormula: { aptitude: 0.40, achievement: 0.20, highSchool: 0.40 },
+                        genderSpecific: null
+                    },
+                    { 
+                        id: 12, 
+                        name: 'السياحة والآثار', 
+                        college: 'كلية السياحة', 
+                        category: 'humanities', 
+                        requiredPercentage: 60,
+                        weightFormula: { aptitude: 0.40, achievement: 0.20, highSchool: 0.40 },
+                        genderSpecific: null
+                    },
+                    // Applied Diploma Programs
+                    { 
+                        id: 13, 
+                        name: 'دبلوم البرمجة', 
+                        college: 'الكلية التطبيقية', 
+                        category: 'diploma', 
+                        requiredPercentage: 60,
+                        weightFormula: { aptitude: 0, achievement: 0, highSchool: 1.00 },
+                        genderSpecific: null,
+                        campus: form.value.gender === 'male' ? 'الدرعية' : 'طريق تركي الأول'
+                    },
+                    { 
+                        id: 14, 
+                        name: 'دبلوم الشبكات', 
+                        college: 'الكلية التطبيقية', 
+                        category: 'diploma', 
+                        requiredPercentage: 60,
+                        weightFormula: { aptitude: 0, achievement: 0, highSchool: 1.00 },
+                        genderSpecific: 'male',
+                        campus: 'الدرعية'
+                    },
+                    { 
+                        id: 15, 
+                        name: 'دبلوم إدارة الأعمال', 
+                        college: 'الكلية التطبيقية', 
+                        category: 'diploma', 
+                        requiredPercentage: 60,
+                        weightFormula: { aptitude: 0, achievement: 0, highSchool: 1.00 },
+                        genderSpecific: 'female',
+                        campus: 'طريق تركي الأول'
+                    }
+                ]);
+
+                // Initialize Sortable for preferences list
+                onMounted(() => {
+                    if (preferencesList.value) {
+                        Sortable.create(preferencesList.value, {
+                            animation: 150,
+                            handle: '.handle',
+                            onEnd: function(evt) {
+                                const item = preferences.value[evt.oldIndex];
+                                preferences.value.splice(evt.oldIndex, 1);
+                                preferences.value.splice(evt.newIndex, 0, item);
+                            }
+                        });
+                    }
+                });
+
+                // Validate ID number
+                const validateID = () => {
+                    const idInput = document.querySelector('input[placeholder="رقم الهوية / الإقامة"]');
+                    if (idInput) {
+                        const isValid = /^[12]\d{9}$/.test(form.value.idNumber);
+                        idInput.classList.toggle('is-invalid', !isValid && form.value.idNumber.length > 0);
+                    }
+                };
+
+                // Calculate weighted percentage based on study type and specialty category
+                const calculatedPercentage = computed(() => {
+                    const apt = parseFloat(form.value.aptitude) || 0;
+                    const ach = parseFloat(form.value.achievement) || 0;
+                    const hsGPA = parseFloat(form.value.highSchoolGPA) || 0;
+                    const dipGPA = parseFloat(form.value.diplomaGPA) || 0;
+
+                    // Default weights for new student (will be overridden by specialty)
+                    let weights = { aptitude: 0.30, achievement: 0.30, highSchool: 0.40 };
+
+                    // For bridging students
+                    if (form.value.studyType === 'bridging') {
+                        // Convert 5-scale GPA to percentage
+                        const diplomaPercent = dipGPA * 20;
+                        return (diplomaPercent * 0.50) + (apt * 0.25) + (ach * 0.25);
+                    }
+                    
+                    // For diploma students
+                    if (form.value.studyType === 'diploma') {
+                        return hsGPA; // 100% high school
+                    }
+                    
+                    // For new bachelor students, use weights based on selected specialty category
+                    if (preferences.value.length > 0) {
+                        const firstChoice = preferences.value[0];
+                        const specialty = specialties.value.find(s => s.id === firstChoice.id);
+                        if (specialty && specialty.weightFormula) {
+                            weights = specialty.weightFormula;
+                        }
+                    }
+                    
+                    return (apt * weights.aptitude) + (ach * weights.achievement) + (hsGPA * weights.highSchool);
+                });
+
+                // Get weight formula description
+                const getWeightFormula = () => {
+                    if (form.value.studyType === 'bridging') {
+                        return '50% دبلوم + 25% قدرات + 25% تحصيلي';
+                    }
+                    if (form.value.studyType === 'diploma') {
+                        return '100% ثانوية عامة';
+                    }
+                    
+                    if (preferences.value.length > 0) {
+                        const firstChoice = preferences.value[0];
+                        const specialty = specialties.value.find(s => s.id === firstChoice.id);
+                        if (specialty && specialty.weightFormula) {
+                            const w = specialty.weightFormula;
+                            return `${w.aptitude*100}% قدرات + ${w.achievement*100}% تحصيلي + ${w.highSchool*100}% ثانوية`;
+                        }
+                    }
+                    
+                    return '30% قدرات + 30% تحصيلي + 40% ثانوية';
+                };
+
+                // Get specialty category name
+                const getSpecialtyCategory = () => {
+                    if (preferences.value.length > 0) {
+                        const firstChoice = preferences.value[0];
+                        const specialty = specialties.value.find(s => s.id === firstChoice.id);
+                        if (specialty) {
+                            return getCategoryName(specialty.category);
+                        }
+                    }
+                    return 'عام';
+                };
+
+                // Filter specialties based on percentage, study type, and gender
+                const filteredSpecialties = computed(() => {
+                    const percentage = calculatedPercentage.value;
+                    let filtered = [];
+                    
+                    // Filter by study type first
+                    if (form.value.studyType === 'diploma') {
+                        filtered = specialties.value.filter(s => s.category === 'diploma');
+                    } else if (form.value.studyType === 'bridging') {
+                        // Bridging students see specialties related to their diploma
+                        filtered = specialties.value.filter(s => s.category !== 'diploma');
+                    } else {
+                        // New bachelor students
+                        filtered = specialties.value.filter(s => s.category !== 'diploma');
+                    }
+                    
+                    // Filter by percentage
+                    filtered = filtered.filter(s => percentage >= s.requiredPercentage);
+                    
+                    // Filter by gender if specified
+                    if (form.value.gender) {
+                        filtered = filtered.filter(s => 
+                            !s.genderSpecific || s.genderSpecific === form.value.gender
+                        );
+                    }
+                    
+                    // Remove already selected specialties
+                    filtered = filtered.filter(s => !preferenceIds.value.has(s.id));
+                    
+                    return filtered;
+                });
+
+                // Handle study type change
+                const onStudyTypeChange = () => {
+                    preferences.value = [];
+                    preferenceIds.value.clear();
+                };
+
+                // Add specialty to preferences
+                const addToPreferences = (specialty) => {
+                    if (!preferenceIds.value.has(specialty.id)) {
+                        preferences.value.push({...specialty});
+                        preferenceIds.value.add(specialty.id);
+                    }
+                };
+
+                // Remove specialty from preferences
+                const removeFromPreferences = (id) => {
+                    const index = preferences.value.findIndex(item => item.id === id);
+                    if (index !== -1) {
+                        preferences.value.splice(index, 1);
+                        preferenceIds.value.delete(id);
+                    }
+                };
+
+                // Trigger file upload
+                const triggerFileUpload = (refName) => {
+                    if (refName === 'idDocument' && idDocument.value) {
+                        idDocument.value.click();
+                    } else if (refName === 'certificate' && certificate.value) {
+                        certificate.value.click();
+                    } else if (refName === 'diplomaCertificate' && diplomaCertificate.value) {
+                        diplomaCertificate.value.click();
+                    }
+                };
+
+                // Handle file upload
+                const handleFileUpload = (docType, event) => {
+                    const file = event.target.files[0];
+                    if (file) {
+                        // Check file size (2MB max)
+                        if (file.size > 2 * 1024 * 1024) {
+                            alert('حجم الملف كبير جداً. الحد الأقصى 2MB');
+                            return;
+                        }
+                        
+                        // Check file type
+                        if (file.type !== 'application/pdf') {
+                            alert('الرجاء رفع ملف بصيغة PDF فقط');
+                            return;
+                        }
+                        
+                        documents.value[docType] = file;
+                    }
+                };
+
+                // Calculate fees based on selections
+                const calculateFees = () => {
+                    // Reset fees
+                    let perCreditHour = 0;
+                    let discount = 0;
+
+                    // Determine base fee per credit hour based on study type
+                    if (form.value.studyType === 'newStudent') {
+                        // Free for Saudi bachelor students
+                        perCreditHour = 0;
+                    } else if (form.value.studyType === 'bridging') {
+                        perCreditHour = 1500; // Bridging fee
+                    } else if (form.value.studyType === 'diploma') {
+                        perCreditHour = 300; // Diploma fee per credit hour
+                    }
+
+                    // Apply discount for remote attendance (25%)
+                    if (form.value.attendanceMode === 'remote' && perCreditHour > 0) {
+                        discount = (perCreditHour * form.value.creditHours) * 0.25;
+                    }
+
+                    const subtotal = (perCreditHour * form.value.creditHours) + fees.value.registration - discount;
+                    const vat = subtotal * 0.15;
+                    const total = subtotal + vat;
+
+                    fees.value.perCreditHour = perCreditHour;
+                    fees.value.discount = discount;
+                    fees.value.subtotal = subtotal;
+                    fees.value.vat = vat;
+                    fees.value.total = total;
+                };
+
+                // Get category badge class
+                const getCategoryBadgeClass = (category) => {
+                    switch(category) {
+                        case 'health': return 'bg-danger';
+                        case 'engineering': return 'bg-primary';
+                        case 'humanities': return 'bg-success';
+                        case 'diploma': return 'bg-warning text-dark';
+                        default: return 'bg-secondary';
+                    }
+                };
+
+                // Get category name
+                const getCategoryName = (category) => {
+                    switch(category) {
+                        case 'health': return 'مسار صحي';
+                        case 'engineering': return 'مسار هندسي';
+                        case 'humanities': return 'مسار إنساني';
+                        case 'diploma': return 'دبلوم تطبيقي';
+                        default: return 'عام';
+                    }
+                };
+
+                // Get study type name
+                const getStudyTypeName = () => {
+                    switch(form.value.studyType) {
+                        case 'newStudent': return 'بكالوريوس مستجد';
+                        case 'bridging': return 'تجسير (إكمال بكالوريوس)';
+                        case 'diploma': return 'دبلوم تطبيقي';
+                        default: return 'غير محدد';
+                    }
+                };
+
+                // Watch for changes in attendance mode or credit hours to recalculate fees
+                watch(() => [form.value.attendanceMode, form.value.creditHours, form.value.studyType], () => {
+                    calculateFees();
+                });
+
+                // Navigation functions
+                const nextStep = () => {
+                    if (currentStep.value < 6) {
+                        currentStep.value++;
+                        // Recalculate fees when moving to step 5
+                        if (currentStep.value === 5) {
+                            calculateFees();
+                        }
+                    }
+                };
+
+                const prevStep = () => {
+                    if (currentStep.value > 1) {
+                        currentStep.value--;
+                    }
+                };
+
+                // Submit application
+                const submitApplication = () => {
+                    isLoading.value = true;
+
+                    // Simulate API call
+                    setTimeout(() => {
+                        // Generate reference number
+                        const randomNum = Math.floor(1000 + Math.random() * 9000);
+                        referenceNumber.value = `KSU-2025-${form.value.gender === 'male' ? 'M' : 'F'}${randomNum}`;
+                        
+                        isLoading.value = false;
+                        showSuccessModal.value = true;
+                    }, 2000);
+                };
+
+                // Reset form after submission
+                const resetForm = () => {
+                    // Reset all form data
+                    form.value = {
+                        fullName: '',
+                        idNumber: '',
+                        email: '',
+                        phone: '',
+                        gender: '',
+                        aptitude: '',
+                        achievement: '',
+                        highSchoolGPA: '',
+                        diplomaGPA: '',
+                        diplomaSpecialty: '',
+                        studyType: '',
+                        attendanceMode: '',
+                        creditHours: 15,
+                        agreement1: false,
+                        agreement2: false,
+                        agreement3: false
+                    };
+
+                    documents.value = {
+                        idDocument: null,
+                        certificate: null,
+                        diplomaCertificate: null
+                    };
+
+                    preferences.value = [];
+                    preferenceIds.value.clear();
+
+                    fees.value = {
+                        perCreditHour: 0,
+                        registration: 1000,
+                        discount: 0,
+                        subtotal: 0,
+                        vat: 0,
+                        total: 0
+                    };
+
+                    currentStep.value = 1;
+                    showSuccessModal.value = false;
+                };
+
+                return {
+                    currentStep,
+                    form,
+                    documents,
+                    preferences,
+                    specialties,
+                    filteredSpecialties,
+                    fees,
+                    isLoading,
+                    showSuccessModal,
+                    referenceNumber,
+                    idDocument,
+                    certificate,
+                    diplomaCertificate,
+                    preferencesList,
+                    calculatedPercentage,
+                    validateID,
+                    getWeightFormula,
+                    getSpecialtyCategory,
+                    onStudyTypeChange,
+                    addToPreferences,
+                    removeFromPreferences,
+                    triggerFileUpload,
+                    handleFileUpload,
+                    calculateFees,
+                    getCategoryBadgeClass,
+                    getCategoryName,
+                    getStudyTypeName,
+                    nextStep,
+                    prevStep,
+                    submitApplication,
+                    resetForm
+                };
+            }
+        }).mount('#app');
+    </script>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+  </html>
